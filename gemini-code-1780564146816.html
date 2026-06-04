@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceklist Onboarding Karyawan Baru</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h2 { margin: 0; font-size: 1.3rem; text-transform: uppercase; }
+        
+        .card {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 8px;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+        }
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+        .row .form-group {
+            flex: 1;
+        }
+        
+        .todo-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 6px;
+            background: #fafafa;
+            border-left: 4px solid var(--primary-color);
+        }
+        .todo-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-right: 12px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .todo-item label {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .day-tag {
+            font-size: 0.75rem;
+            background: #e1f5fe;
+            color: #0288d1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Ceklist Onboarding Karyawan Baru</h2>
+    </div>
+
+    <form id="onboardingForm">
+        <!-- DATA KARYAWAN -->
+        <div class="card">
+            <h3>Data Diri Karyawan</h3>
+            <div class="form-group">
+                <label>Nama Karyawan</label>
+                <input type="text" name="nama_karyawan" required placeholder="Nama lengkap...">
+            </div>
+            <div class="form-group">
+                <label>NIP</label>
+                <input type="text" name="nip" required placeholder="Nomor Induk Pegawai...">
+            </div>
+            <div class="form-group">
+                <label>Tanggal Join Date</label>
+                <input type="date" name="tgl_join" required>
+            </div>
+            <div class="form-group">
+                <label>Jabatan</label>
+                <select name="jabatan" id="jabatanSelect" required onchange="updateJobdesk()">
+                    <option value="">-- Pilih Jabatan --</option>
+                    <option value="Sales Executive">Sales Executive</option>
+                    <option value="Advisor">Advisor</option>
+                    <option value="Cashier">Cashier</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Bisnis Unit</label>
+                <select name="bisnis_unit" required>
+                    <option value="">-- Pilih Bisnis Unit --</option>
+                    <option value="PT. Aspirasi Hidup Indonesia Tbk">PT. Aspirasi Hidup Indonesia Tbk</option>
+                    <option value="PT. Home Center Indonesia Retail">PT. Home Center Indonesia Retail</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Lokasi Kerja</label>
+                <select name="lokasi_kerja" required>
+                    <option value="">-- Pilih Lokasi Kerja --</option>
+                    <option value="Living Plaza Jababeka">Living Plaza Jababeka</option>
+                    <option value="Aeon Deltamas">Aeon Deltamas</option>
+                    <option value="Lippo Cikarang">Lippo Cikarang</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- DATA MENTOR -->
+        <div class="card">
+            <h3>Data Mentor / Buddy</h3>
+            <div class="form-group">
+                <label>Nama Mentor</label>
+                <input type="text" name="nama_mentor" required placeholder="Nama mentor...">
+            </div>
+            <div class="form-group">
+                <label>NIP Mentor</label>
+                <input type="text" name="nip_mentor" required placeholder="NIP mentor...">
+            </div>
+        </div>
+
+        <!-- MENU BULAN & TAHUN -->
+        <div class="card">
+            <h3>Periode Monitoring</h3>
+            <div class="row">
+                <div class="form-group">
+                    <label>Bulan</label>
+                    <select id="bulanSelect" name="bulan_monitoring" onchange="generateTimeline()" required>
+                        <option value="1">Januari</option>
+                        <option value="2">Februari</option>
+                        <option value="3">Maret</option>
+                        <option value="4">April</option>
+                        <option value="5">Mei</option>
+                        <option value="6">Juni</option>
+                        <option value="7">Juli</option>
+                        <option value="8">Agustus</option>
+                        <option value="9">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11">November</option>
+                        <option value="12">Desember</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tahun</label>
+                    <select id="tahunSelect" name="tahun_monitoring" onchange="generateTimeline()" required>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIMELINE CEKLIST HARIAN -->
+        <div class="card">
+            <h3>Timeline Ceklist Harian</h3>
+            <p style="font-size: 0.8rem; color: #666; margin-top: -5px;">*Silakan pilih Jabatan terlebih dahulu untuk memunculkan jobdesk.</p>
+            
+            <div id="dynamicTimeline">
+                <!-- Konten tanggal dan jobdesk otomatis muncul di sini -->
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">SIMPAN DATA (REAL-TIME)</button>
+    </form>
+</div>
+
+<script>
+    // Master Data Jobdesk Berdasarkan Jabatan
+    const jobdeskMaster = {
+        "Sales Executive": [
+            "Melakukan Genba area penjualan dan memeriksa kebersihan display produk.",
+            "Memeriksa update harga (pricetag) dan ketersediaan stok barang.",
+            "Pendekatan ke customer, melakukan product presentation, dan menangani objection.",
+            "Mencapai target harian dan menawarkan program membership/promosi aktif."
+        ],
+        "Advisor": [
+            "Menganalisis layout toko (Zoning) dan memberikan rekomendasi penataan produk.",
+            "Melakukan sharing product knowledge mendalam seputar core product kepada tim sales.",
+            "Membantu menyelesaikan kendala transaksi berat atau komplain teknis dari customer.",
+            "Memonitor pergerakan barang slow-moving dan memberikan usulan program promosi harian."
+        ],
+        "Cashier": [
+            "Mempersiapkan modal awal kasir dan memeriksa kesiapan mesin POS/Printer struk.",
+            "Melayani transaksi pembayaran tunai, debit, kredit, dan cicilan secara teliti.",
+            "Menawarkan add-on product di meja kasir serta menginput data membership customer.",
+            "Melakukan proses settlement dan serah terima/closing modal kasir di akhir shift."
+        ]
+    };
+
+    // Fungsi Mengubah Tampilan Jumlah Tanggal Sesuai Bulan & Tahun
+    function generateTimeline() {
+        const bulan = parseInt(document.getElementById('bulanSelect').value);
+        const tahun = parseInt(document.getElementById('tahunSelect').value);
+        const jabatan = document.getElementById('jabatanSelect').value;
+        const container = document.getElementById('dynamicTimeline');
+        
+        container.innerHTML = ""; 
+
+        if (!jabatan) {
+            container.innerHTML = "<p style='color: red; font-size: 0.9rem;'>Pilih Jabatan untuk memunculkan checklist harian.</p>";
+            return;
+        }
+
+        // Hitung jumlah hari riil dalam bulan terpilih
+        const jumlahHari = new Date(tahun, bulan, 0).getDate();
+        const jobdesks = jobdeskMaster[jabatan];
+
+        for (let i = 1; i <= jumlahHari; i++) {
+            const jobdeskHariIni = jobdesks[(i - 1) % jobdesks.length];
+
+            const item = document.createElement('div');
+            item.className = 'todo-item';
+            item.innerHTML = `
+                <input type="checkbox" id="hari_${i}" name="hari_${i}">
+                <label for="hari_${i}">
+                    <span class="day-tag">Hari ke-${i}</span><br>
+                    ${jobdeskHariIni}
+                </label>
+            `;
+            container.appendChild(item);
+        }
+    }
+
+    function updateJobdesk() {
+        generateTimeline();
+    }
+
+    window.onload = function() {
+        const d = new Date();
+        document.getElementById('bulanSelect').value = d.getMonth() + 1;
+        document.getElementById('tahunSelect').value = d.getFullYear();
+        generateTimeline();
+    };
+
+    // LINK GOOGLE APPS SCRIPT BARU MILIK ANDA
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbyT_qvgecJ7A_oRzqhFXcKXaOozr-V_0XJclkIR47qdUVH-y3h8YoRXIG949eRKxSca/exec';
+    const form = document.getElementById('onboardingForm');
+    const submitBtn = document.querySelector('.btn-submit');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.innerText = "MENYIMPAN DATA...";
+        submitBtn.style.background = "#6c757d";
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                alert('Data Onboarding Berhasil Disimpan Ke Google Sheets!');
+                submitBtn.disabled = false;
+                submitBtn.innerText = "SIMPAN DATA (REAL-TIME)";
+                submitBtn.style.background = "#28a745";
+            })
+            .catch(error => {
+                alert('Gagal mengirim data, periksa jaringan internet HP.');
+                console.error('Error!', error.message);
+                submitBtn.disabled = false;
+                submitBtn.innerText = "SIMPAN DATA (REAL-TIME)";
+                submitBtn.style.background = "#28a745";
+            });
+    });
+</script>
+
+</body>
+</html>
